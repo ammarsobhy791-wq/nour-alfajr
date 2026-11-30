@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نور الفجر</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root{--ink:#0a1230;--navy:#12214a;--navy2:#1c3166;--gold:#e4b95a;--gold2:#f6e3a8;--text:#e9ecf5;--muted:#9aa6c7;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ink);color:var(--text);font-family:"Noto Naskh Arabic",Tahoma,serif;font-size:17px;line-height:1.8}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 48px}
+.hero{position:relative;text-align:center;padding:36px 0 28px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -30% -20%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(228,185,90,.38),rgba(228,185,90,0) 65%);pointer-events:none}
+.brand{font-family:"Reem Kufi",Tahoma,sans-serif;font-weight:700;font-size:30px;color:var(--gold2);margin:0}
+.date{color:var(--muted);font-size:15px;margin:0 0 22px}
+.count{font-family:"Reem Kufi",Tahoma,sans-serif;font-weight:700;font-size:84px;line-height:1.1;color:var(--gold);margin:0;font-variant-numeric:tabular-nums}
+.cap{margin:4px 0 0;color:var(--text)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(228,185,90,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(228,185,90,0)}100%{box-shadow:0 0 0 0 rgba(228,185,90,0)}}
+.cta{display:block;width:100%;margin:26px 0 8px;padding:18px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1e03;font:700 22px "Reem Kufi",Tahoma,sans-serif;cursor:pointer}
+.cta:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.cta[disabled]{background:var(--navy2);color:var(--gold2);cursor:default}
+h2{font-family:"Reem Kufi",Tahoma,sans-serif;font-weight:500;font-size:20px;color:var(--gold2);margin:34px 0 10px}
+.map{background:var(--navy);border-radius:18px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.land{fill:#16295a;stroke:rgba(228,185,90,.35);stroke-width:1.2}
+.dot{cursor:pointer}
+.info{min-height:30px;margin:8px 4px 0;color:var(--muted);font-size:15px}
+.info b{color:var(--gold2);font-weight:600}
+.overlay{position:fixed;inset:0;background:rgba(5,9,24,.78);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.overlay.on{display:flex}
+.sheet{width:100%;max-width:560px;background:var(--navy);border-radius:22px 22px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font-family:"Reem Kufi",Tahoma,sans-serif;font-size:22px;margin:0 0 12px;color:var(--gold2)}
+select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--navy2);background:var(--ink);color:var(--text);font:inherit;margin-bottom:14px}
+.row{display:flex;gap:10px}
+.btn{flex:1;padding:14px;border-radius:12px;border:1px solid var(--navy2);background:transparent;color:var(--text);font:600 17px "Noto Naskh Arabic",Tahoma,serif;cursor:pointer}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#2a1e03}
+.share{display:none;margin-top:22px;border:1px solid rgba(228,185,90,.5);border-radius:18px;padding:22px;text-align:center;background:linear-gradient(180deg,var(--navy2),var(--navy))}
+.share.on{display:block}
+.share .big{font-family:"Reem Kufi",Tahoma,sans-serif;font-size:26px;color:var(--gold);margin:0}
+.share p{margin:6px 0}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--gold2);color:#2a1e03;padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.win{margin:6px 0 0;color:var(--muted);font-size:14px}
+.streak{margin:2px 0 0;color:var(--gold2);font-size:16px;font-weight:600}
+.dev{margin-top:40px;padding-top:16px;border-top:1px dashed var(--navy2);display:flex;gap:10px}
+.dev .btn{font-size:14px;padding:10px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="brand">نور الفجر</h1>
+    <p class="date" id="date"></p>
+    <p class="count" id="count">٠</p>
+    <p class="cap">مصلّي سجّلوا صلاة الفجر النهارده</p>
+    <span class="live"><i></i>العدّاد بيتحدّث لحظة بلحظة</span>
+    <button class="cta" id="reg" disabled>سجلت صلاة الفجر</button>
+    <p class="win" id="win"></p>
+    <p class="streak" id="streak"></p>
+  </header>
+
+  <section class="share" id="share">
+    <p class="big">تقبّل الله طاعتك</p>
+    <p id="shareLine"></p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn main" id="copy">انسخ نص المشاركة</button>
+      <button class="btn" id="img">حمّل الكارت</button>
+    </div>
+  </section>
+
+  <h2>المصلّون على الخريطة</h2>
+  <div class="map">
+    <svg viewBox="0 0 440 410" role="img" aria-label="خريطة مصر بالمناطق اللي فيها تسجيلات">
+      <defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <polygon class="land" id="land"/>
+      <g id="dots"></g>
+    </svg>
+  </div>
+  <p class="info" id="info">دوس على أي نقطة تشوف عدد المصلين في المحافظة.</p>
+  <!-- DEV ONLY: احذف الفوتر ده وكود devSim/devReset قبل النشر -->
+  <footer class="dev">
+    <button class="btn" id="devSim">محاكاة وقت الفجر</button>
+    <button class="btn" id="devReset">مسح تسجيل اليوم</button>
+  </footer>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="t">
+    <h3 id="t">إنت في أي محافظة؟</h3>
+    <select id="sel" aria-label="المحافظة"></select>
+    <div class="row">
+      <button class="btn main" id="ok">سجّل</button>
+      <button class="btn" id="no">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ---------- المحافظات (الأعداد بتيجي من Supabase) ----------
+var G=[
+["القاهرة",31.24,30.04,8420],["الجيزة",31.0,29.9,6100],["الإسكندرية",29.92,31.2,4300],
+["الدقهلية",31.38,31.04,3900],["الشرقية",31.6,30.6,3500],["الغربية",30.95,30.8,2600],
+["القليوبية",31.25,30.4,3100],["المنوفية",30.85,30.5,2300],["البحيرة",30.4,30.9,2700],
+["بورسعيد",32.3,31.26,900],["السويس",32.55,29.97,800],["الإسماعيلية",32.28,30.6,1100],
+["الفيوم",30.84,29.31,1500],["بني سويف",31.1,29.07,1300],["المنيا",30.74,28.1,2200],
+["أسيوط",31.18,27.18,1900],["سوهاج",31.7,26.55,1800],["قنا",32.7,26.16,1200],
+["الأقصر",32.65,25.7,700],["أسوان",32.9,24.09,600],["البحر الأحمر",33.8,27.25,400],
+["مطروح",27.2,31.35,350],["شمال سيناء",33.8,31.0,250],["جنوب سيناء",34.2,28.4,150],
+["الوادي الجديد",30.5,25.4,200],["دمياط",31.82,31.42,900],["كفر الشيخ",30.94,31.11,1700]
+].map(function(g,i){return{id:i,n:g[0],lon:g[1],lat:g[2],c:0}});
+
+var LAND=[[25,31.6],[31,31.5],[34.2,31.3],[34.9,29.5],[34.3,27.9],[33.5,28.5],[32.6,29.9],[33.1,27.6],[34.0,26],[35.5,23.5],[35.5,22],[25,22]];
+var X=function(lon){return (lon-25)*40},Y=function(lat){return (32-lat)*40};
+var nf=new Intl.NumberFormat("ar-EG");
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg";
+var total=G.reduce(function(s,g){return s+g.c},0);
+var mine=null;
+
+// ---------- Storage + streak ----------
+var KEY="nour-alfajr";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var st=load();
+function cairoDate(off){return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date(Date.now()+(off||0)*864e5))}
+
+// ---------- مواقيت الفجر (حساب فلكي للقاهرة، زاوية الفجر ١٩٫٥° — بديل مؤقت لـ Aladhan API) ----------
+var LAT=30.04,LON=31.24,RAD=Math.PI/180;
+function times(ds){
+  var p=ds.split("-").map(Number),utc=Date.UTC(p[0],p[1]-1,p[2]);
+  var n=Math.round((utc-Date.UTC(p[0],0,0))/864e5);
+  var dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*RAD;
+  var B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  var noon=720-4*LON-eot;
+  function at(a){var c=(Math.sin(a*RAD)-Math.sin(LAT*RAD)*Math.sin(dec))/(Math.cos(LAT*RAD)*Math.cos(dec));return utc+(noon-Math.acos(c)/RAD*4)*6e4}
+  return {fajr:at(-19.5),rise:at(-0.833)};
+}
+var dev=false;
+function state(){
+  var now=Date.now(),t=times(cairoDate(0));
+  if(dev||(now>=t.fajr&&now<=t.rise+18e5))return {open:true,t:t};
+  if(now<t.fajr)return {open:false,to:t.fajr,t:t};
+  var t2=times(cairoDate(1));return {open:false,to:t2.fajr,t:t2};
+}
+var tf=new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",hour:"numeric",minute:"2-digit"});
+var p2=new Intl.NumberFormat("ar-EG",{minimumIntegerDigits:2,useGrouping:false});
+function render(){
+  var s=state(),b=$("reg"),done=st.last===cairoDate(0),alive=done||st.last===cairoDate(-1);
+  if(done){
+    b.disabled=true;b.textContent="تم تسجيل صلاتك اليوم";
+    mine={g:G[st.gid],n:st.n};
+    $("shareLine").textContent="أنت المصلّي رقم "+nf.format(st.n)+" النهارده من "+mine.g.n;
+  }else if(s.open){b.disabled=false;b.textContent="سجلت صلاة الفجر"}
+  else{
+    var d=Math.max(0,Math.floor((s.to-Date.now())/1000));
+    b.disabled=true;
+    b.innerHTML='باقي على أذان الفجر <span dir="ltr">'+p2.format(Math.floor(d/3600))+":"+p2.format(Math.floor(d%3600/60))+":"+p2.format(d%60)+"</span>";
+  }
+  $("share").classList.toggle("on",done);
+  $("win").textContent="أذان الفجر "+tf.format(s.t.fajr)+"، والتسجيل مفتوح لحد "+tf.format(s.t.rise+18e5)+" (بتوقيت القاهرة)"+(dev?" — المحاكاة شغالة":"");
+  $("streak").textContent=alive&&st.streak?"أيام التزامك المتتالية: "+nf.format(st.streak):"";
+}
+
+$("date").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+$("land").setAttribute("points",LAND.map(function(p){return X(p[0])+","+Y(p[1])}).join(" "));
+
+// ---------- Map ----------
+function mk(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+G.forEach(function(g){
+  var grp=mk("g",{"class":"dot",tabindex:"0",role:"button","aria-label":g.n});
+  g.glow=mk("circle",{cx:X(g.lon),cy:Y(g.lat),fill:"#e4b95a","fill-opacity":".55",filter:"url(#glow)"});
+  g.core=mk("circle",{cx:X(g.lon),cy:Y(g.lat),fill:"#f6e3a8"});
+  grp.appendChild(g.glow);grp.appendChild(g.core);
+  var show=function(){$("info").innerHTML="<b>"+g.n+"</b>: "+nf.format(g.c)+" مصلّي"};
+  grp.addEventListener("click",show);
+  grp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}});
+  $("dots").appendChild(grp);
+  draw(g);
+});
+function draw(g){var r=2.5+Math.sqrt(g.c)*0.1;g.core.setAttribute("r",r*0.55);g.glow.setAttribute("r",r*1.5)}
+
+// ---------- Counter ----------
+var shown=0;
+function tween(to){
+  var from=shown,t0=performance.now(),d=700;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){shown=to;$("count").textContent=nf.format(to);return}
+  (function f(now){var p=Math.min(1,(now-t0)/d);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+    $("count").textContent=nf.format(shown);if(p<1)requestAnimationFrame(f)})(t0);
+}
+tween(total);
+function bump(g,n){g.c+=n;total+=n;draw(g);tween(total)}
+// ---------- Supabase ----------
+var sb=window.supabase?window.supabase.createClient("https://hwjmwkswbzhbngamcotr.supabase.co","sb_publishable_0m51Q3lAoz-r6O4f9HPpAw_WP7aOBo_"):null;
+var TABLE="prayer_checkins";
+function loadCounts(){
+  if(!sb){$("info").textContent="تعذّر الاتصال بقاعدة البيانات.";return}
+  var today=cairoDate(0);
+  Promise.all(G.map(function(g){
+    return sb.from(TABLE).select("*",{count:"exact",head:true}).eq("checkin_date",today).eq("governorate",g.n)
+      .then(function(r){if(r.error)throw r.error;return r.count||0});
+  })).then(function(cs){
+    total=0;G.forEach(function(g,i){g.c=cs[i];total+=g.c;draw(g)});tween(total);
+  }).catch(function(e){console.error(e);$("info").textContent="مقدرناش نحمّل أعداد النهارده."})
+    .then(listen);
+}
+function listen(){
+  sb.channel("checkins").on("postgres_changes",{event:"INSERT",schema:"public",table:TABLE},function(p){
+    var row=p.new;if(!row||row.checkin_date!==cairoDate(0))return;
+    var g=G.find(function(x){return x.n===row.governorate});if(g)bump(g,1);
+  }).subscribe();
+}
+loadCounts();
+
+// ---------- Registration ----------
+var sel=$("sel");
+G.slice().sort(function(a,b){return a.n.localeCompare(b.n,"ar")}).forEach(function(g){
+  var o=document.createElement("option");o.value=g.id;o.textContent=g.n;sel.appendChild(o);
+});
+$("reg").onclick=function(){$("ov").classList.add("on");sel.focus()};
+$("no").onclick=function(){$("ov").classList.remove("on")};
+$("ov").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("ov").classList.remove("on")});
+$("ok").onclick=async function(){
+  if(!sb){toast("مفيش اتصال بقاعدة البيانات");return}
+  var g=G[+sel.value],btn=this,today=cairoDate(0);
+  btn.disabled=true;
+  var r=await sb.from(TABLE).insert({governorate:g.n,checkin_date:today});
+  if(r.error){btn.disabled=false;console.error(r.error);toast("التسجيل ماتمش، جرّب تاني");return}
+  var c=await sb.from(TABLE).select("*",{count:"exact",head:true}).eq("checkin_date",today);
+  btn.disabled=false;
+  st={last:today,streak:st.last===cairoDate(-1)?(st.streak||0)+1:1,gid:g.id,n:c.count||total+1};
+  save(st);
+  $("ov").classList.remove("on");
+  render();
+  $("share").scrollIntoView({behavior:"smooth",block:"center"});
+  $("info").innerHTML="<b>"+g.n+"</b>: "+nf.format(g.c)+" مصلّي";
+};
+
+// DEV ONLY — احذف الجزء ده مع الفوتر قبل النشر
+$("devSim").onclick=function(){dev=!dev;this.textContent=dev?"إيقاف المحاكاة":"محاكاة وقت الفجر";render()};
+$("devReset").onclick=function(){st={};try{localStorage.removeItem(KEY)}catch(e){}render()};
+
+render();setInterval(render,1000);
+function text(){return "صلّيت الفجر النهارده من "+mine.g.n+" ضمن "+nf.format(total)+" مصلّي في حملة «نور الفجر». انضم لنا بكرة."}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1800)}
+$("copy").onclick=function(){
+  var s=text();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){toast("اتنسخ النص")},function(){toast("مقدرتش أنسخ، انسخ النص يدويًا")})}
+  else toast("النسخ مش متاح هنا");
+};
+$("img").onclick=function(){
+  var c=document.createElement("canvas");c.width=900;c.height=1100;var x=c.getContext("2d");
+  var gr=x.createLinearGradient(0,0,0,1100);gr.addColorStop(0,"#0a1230");gr.addColorStop(1,"#1c3166");
+  x.fillStyle=gr;x.fillRect(0,0,900,1100);
+  var gl=x.createRadialGradient(450,1100,0,450,1100,700);gl.addColorStop(0,"rgba(228,185,90,.55)");gl.addColorStop(1,"rgba(228,185,90,0)");
+  x.fillStyle=gl;x.fillRect(0,0,900,1100);
+  x.direction="rtl";x.textAlign="center";
+  x.fillStyle="#f6e3a8";x.font="700 96px 'Reem Kufi',Tahoma,sans-serif";x.fillText("نور الفجر",450,260);
+  x.fillStyle="#e9ecf5";x.font="500 52px 'Noto Naskh Arabic',Tahoma,serif";x.fillText("صلّيت الفجر النهارده",450,470);
+  x.fillStyle="#e4b95a";x.font="700 70px 'Reem Kufi',Tahoma,sans-serif";x.fillText(mine.g.n,450,590);
+  x.fillStyle="#e9ecf5";x.font="500 46px 'Noto Naskh Arabic',Tahoma,serif";x.fillText("المصلّي رقم "+nf.format(mine.n),450,700);
+  try{var a=document.createElement("a");a.download="nour-alfajr.png";a.href=c.toDataURL("image/png");a.click()}catch(e){toast("التحميل مش متاح هنا")}
+};
+</script>
+</body>
+</html>
